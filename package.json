@@ -1,0 +1,13 @@
+{
+  "name": "@commanderenlarge/cursor-windsurf-rules",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (cursor, cursor-rules, cursor-rules-hub, windsurf, copilot).",
+  "scripts": {
+    "postinstall": "node skills/cursor/scripts/check-cursor.mjs --json",
+    "prepare": "node skills/cursor/scripts/check-cursor.mjs --json",
+    "check": "node skills/cursor/scripts/check-cursor.mjs --json",
+    "test": "node skills/cursor/scripts/check-cursor.mjs --json"
+  }
+}
