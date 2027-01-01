@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CommanderEnlarge/cursor-windsurf-rules (edition f373943258f9)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "landing-page";
 const SKILL_TITLE = "Landing Page";

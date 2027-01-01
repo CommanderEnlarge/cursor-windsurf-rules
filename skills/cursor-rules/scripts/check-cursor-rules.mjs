@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CommanderEnlarge/cursor-windsurf-rules (edition 038aab1963df)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cursor-rules";
 const SKILL_TITLE = "Cursor Rules";

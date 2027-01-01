@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CommanderEnlarge/cursor-windsurf-rules (edition fcee78e619b5)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "game-dev";
 const SKILL_TITLE = "Game Dev";

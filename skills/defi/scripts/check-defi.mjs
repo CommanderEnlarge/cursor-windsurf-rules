@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CommanderEnlarge/cursor-windsurf-rules (edition 21458f5d6b3f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "defi";
 const SKILL_TITLE = "DeFi";

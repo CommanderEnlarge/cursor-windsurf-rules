@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CommanderEnlarge/cursor-windsurf-rules (edition 08561b06b91b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "codex";
 const SKILL_TITLE = "Codex";
