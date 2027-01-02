@@ -8,5 +8,8 @@
     "check": "node scripts/check-flutter.mjs --json",
     "check:strict": "node scripts/check-flutter.mjs --strict",
     "check:schema": "node scripts/check-flutter.mjs --schema"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
   }
 }
