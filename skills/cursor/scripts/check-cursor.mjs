@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-cursor.mjs — Bespoke workspace & architecture diagnostic inspector for `cursor` (Cursor)
 // Stack: Cursor IDE Rules (.cursor/rules/*.mdc) & MCP Governance
-// Repository Baseline Suite: CommanderEnlarge/cursor-windsurf-rules (edition 2e6074609f1c)
+// Repository Baseline Suite: CommanderEnlarge/expo-flutter-mobile-skills (edition 61eeef7f76e3)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "cursor";
 const SKILL_TITLE = "Cursor";
 const STACK_LABEL = "Cursor IDE Rules (.cursor/rules/*.mdc) & MCP Governance";
 const SCRIPT_NAME = "check-cursor.mjs";
-const REPO_BASELINE_SUITE = "CommanderEnlarge/cursor-windsurf-rules#cursor@2e6074609f1c";
+const REPO_BASELINE_SUITE = "CommanderEnlarge/expo-flutter-mobile-skills#cursor@61eeef7f76e3";
 const REFERENCE_TARGET_FILE = ".cursor/rules/service-contracts.mdc";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const POST_EDIT_VERIFICATION_COMMANDS_RE = /\bnpm\s+run\s+typecheck\b[\s\S]*?\bg
 const NO_WILDCARD_EVERYTHING_ALWAYS_APPLY_HYGIENE_ANTI_RE = /globs\s*:\s*\[\s*['\"]\*\*\/\*['\"]\s*\][\s\S]{0,80}alwaysApply\s*:\s*true/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

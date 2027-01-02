@@ -8,8 +8,5 @@
     "check": "node scripts/check-figma.mjs --json",
     "check:strict": "node scripts/check-figma.mjs --strict",
     "check:schema": "node scripts/check-figma.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

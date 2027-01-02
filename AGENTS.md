@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 8 domain-specific Agent Skills (`expo`, `react-native`, `flutter`, `ios`, `android`, `swift`, `figma`, `ui-ux-pro-max`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 10 domain-specific Agent Skills (`cursor`, `windsurf`, `cursor-rules-hub`, `expo`, `react-native`, `flutter`, `ios`, `android`, `swift`, `figma`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 8 domain-specific Agent Skills (`expo`, `react-native`,
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/expo/scripts/check-expo.mjs --json
+node .agents/skills/cursor/scripts/check-cursor.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/expo/scripts/check-expo.mjs --json
+node skills/cursor/scripts/check-cursor.mjs --json
 ```

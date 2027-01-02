@@ -8,8 +8,5 @@
     "check": "node scripts/check-windsurf.mjs --json",
     "check:strict": "node scripts/check-windsurf.mjs --strict",
     "check:schema": "node scripts/check-windsurf.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

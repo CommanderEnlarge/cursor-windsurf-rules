@@ -8,8 +8,5 @@
     "check": "node scripts/check-swift.mjs --json",
     "check:strict": "node scripts/check-swift.mjs --strict",
     "check:schema": "node scripts/check-swift.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
