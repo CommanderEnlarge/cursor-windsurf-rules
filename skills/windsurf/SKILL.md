@@ -9,7 +9,7 @@ metadata:
 
 # Windsurf
 
-Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secrets hygiene.
+Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene.
 
 ## Quick Start
 
@@ -67,7 +67,7 @@ description: "Enforce fail-closed validation, bounded timeouts, structured loggi
 - Wrap multi-table state mutations inside a single database transaction with bounded statement timeouts; never issue unbounded fan-out loops (`Promise.all` over arbitrary user arrays) without a concurrency limiter.
 - Register `SIGINT` and `SIGTERM` shutdown handlers that drain in-flight HTTP requests before closing database connection pools.
 
-## 3. secrets Hygiene & `.codeiumignore` Compliance
+## 3. Secret Hygiene & `.codeiumignore` Compliance
 - Never read, print, or commit `.env*`, private keys, or bearer tokens inside tests, fixtures, or diagnostic logs.
 - Emit structured JSON logs containing `requestId`, `route`, `statusCode`, and `durationMs`, masking authorization headers and customer PII.
 

@@ -44,7 +44,7 @@ Apply this skill when working on tasks involving:
 ### 2. Copilot Coding-Agent Environment (`copilot-setup-steps.yml`) & Review Hygiene
 - Define `.github/workflows/copilot-setup-steps.yml` with pinned runtime versions, cached lockfile installs, and offline test fixtures so GitHub Copilot's cloud coding agent can compile and verify PRs reliably.
 - Keep `.github/workflows/copilot-setup-steps.yml` strictly free of production deploy credentials or write-scoped cloud tokens, granting read-only contents permissions by default.
-- Require every Copilot-authored pull request to satisfy branch-protection checks (unit tests, static typecheck, lint, secrets scanning) and cite exact commands executed in the PR summary.
+- Require every Copilot-authored pull request to satisfy branch-protection checks (unit tests, static typecheck, lint, secret scanning) and cite exact commands executed in the PR summary.
 
 ### 3. Reference Pattern (`.github/instructions/api-endpoints.instructions.md`)
 
@@ -59,11 +59,11 @@ description: "Contract validation, error envelopes, and test verification invari
 ## 1. Boundary Schema & Input Normalization
 - Parse every incoming request body, query string, and path parameter with a strict `zod` schema at the route entry point before calling domain handlers.
 - Reject unknown body fields with `.strict()` on write endpoints (`POST`, `PUT`, `PATCH`) and cap pagination `limit` parameters to `1..100`.
-- Derive actor identity and tenant scope strictly from verified server session or tokens middleware; never trust client-supplied `tenantId` or `role` body fields.
+- Derive actor identity and tenant scope strictly from verified server session or token middleware; never trust client-supplied `tenantId` or `role` body fields.
 
 ## 2. Deterministic Error Envelopes & HTTP Status Semantics
 - Return uniform JSON error envelopes `{ "error": { "code": string, "message": string, "requestId": string } }` across all 4xx and 5xx responses.
-- Never serialize stack traces, SQL fragments, or upstream secrets headers into client responses.
+- Never serialize stack traces, SQL fragments, or upstream secret headers into client responses.
 - Enforce explicit idempotency keys (`Idempotency-Key`) on non-idempotent state mutations and return `409 Conflict` when payloads diverge for a reused key.
 
 ## 3. Outbound I/O Budgets & Resource Hygiene

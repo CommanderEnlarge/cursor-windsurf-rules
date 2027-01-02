@@ -52,7 +52,7 @@ Apply this skill when working on tasks involving:
 from __future__ import annotations
 
 import os
-import proc_runner
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Literal
@@ -104,8 +104,8 @@ class SandboxedCodexHarness:
         if action.kind == "run_verify":
             if not action.argv or action.argv[0] not in ALLOWED_VERIFY_BINARIES:
                 raise SandboxViolation(f"Command binary not allowlisted: {action.argv[:1]!r}")
-            proc = proc_runner.run(
-                list(action.argv), cwd=self._root, env={"PATH": env_mapping.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1"},
+            proc = subprocess.run(
+                list(action.argv), cwd=self._root, env={"PATH": os.environ.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1"},
                 capture_output=True, text=True, timeout=self._cmd_timeout_s, check=False, shell=False,
             )
             return ToolObservation(ok=proc.returncode == 0, output=middle_truncate((proc.stdout or "") + (proc.stderr or "")), exit_code=proc.returncode)
