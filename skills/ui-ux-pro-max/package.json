@@ -8,8 +8,5 @@
     "check": "node scripts/check-ui-ux-pro-max.mjs --json",
     "check:strict": "node scripts/check-ui-ux-pro-max.mjs --strict",
     "check:schema": "node scripts/check-ui-ux-pro-max.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

@@ -8,8 +8,5 @@
     "check": "node scripts/check-react-native.mjs --json",
     "check:strict": "node scripts/check-react-native.mjs --strict",
     "check:schema": "node scripts/check-react-native.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
