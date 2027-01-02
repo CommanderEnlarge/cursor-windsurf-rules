@@ -1,15 +1,26 @@
-# cursor-windsurf-rules — Workspace Agent Instructions
+# Cursor Windsurf Rules — Agent & Contributor Guide
 
-## Step 1 — Mandatory Workspace Baseline Check
+## Overview
 
-Before generating, editing, or reviewing code in this workspace, run the bundled baseline verification script:
+This repository provides 12 domain-specific Agent Skills (`cursor`, `cursor-rules`, `cursor-rules-hub`, `windsurf`, `copilot`, `codex`, `agent-skills`, `image`, `ios`, `landing-page`, `game-dev`, `defi`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
-```console
-node skills/cursor/scripts/check-cursor.mjs --json
-```
+## Repository Structure
 
-If installed via `npx skills add CommanderEnlarge/cursor-windsurf-rules`, run:
+- `skills/<slug>/SKILL.md` — Frontmatter metadata, activation triggers, Step 1 workspace baseline check, and architecture rules.
+- `skills/<slug>/scripts/check-<slug>.mjs` — Read-only workspace configuration and source-tree diagnostic runner.
+- `skills/<slug>/references/architecture-rules.md` — Deep-dive architectural invariants.
+- `skills/<slug>/references/verification-checklist.md` — Pre-release verification gates.
+
+## Running Workspace Diagnostics (Step 1)
+
+Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
 node .agents/skills/cursor/scripts/check-cursor.mjs --json
+```
+
+When working directly inside this repository clone, run:
+
+```console
+node skills/cursor/scripts/check-cursor.mjs --json
 ```
