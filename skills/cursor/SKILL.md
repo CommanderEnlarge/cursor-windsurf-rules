@@ -4,7 +4,7 @@ description: "Production Cursor IDE agent architecture covering glob-scoped .cur
 license: MIT
 metadata:
   category: "AI Coding IDEs"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Cursor

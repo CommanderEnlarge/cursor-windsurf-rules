@@ -4,7 +4,7 @@ description: "Production iOS native engineering patterns for Swift 6 strict conc
 license: MIT
 metadata:
   category: "Apple iOS Native"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # iOS

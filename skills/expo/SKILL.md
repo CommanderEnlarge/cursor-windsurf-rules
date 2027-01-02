@@ -4,7 +4,7 @@ description: "Production Expo engineering covering Expo Router file-based naviga
 license: MIT
 metadata:
   category: "Managed React Native Platform"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Expo

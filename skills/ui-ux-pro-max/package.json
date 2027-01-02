@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-ui-ux-pro-max.mjs --json",
+    "prepare": "node scripts/check-ui-ux-pro-max.mjs --json",
     "check": "node scripts/check-ui-ux-pro-max.mjs --json",
     "check:strict": "node scripts/check-ui-ux-pro-max.mjs --strict",
-    "check:schema": "node scripts/check-ui-ux-pro-max.mjs --schema"
+    "check:schema": "node scripts/check-ui-ux-pro-max.mjs --schema",
+    "test": "node scripts/check-ui-ux-pro-max.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

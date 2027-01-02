@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (cursor, windsurf, cursor-rules-hub, expo, react-native).",
+  "description": "Production AI coding agent skills and workspace verification rules (agent-skills, android, codex, copilot, cursor).",
   "scripts": {
-    "check": "node skills/cursor/scripts/check-cursor.mjs --json",
-    "check:strict": "node skills/cursor/scripts/check-cursor.mjs --strict",
-    "test": "node skills/cursor/scripts/check-cursor.mjs --json"
+    "postinstall": "node skills/agent-skills/scripts/check-agent-skills.mjs --json",
+    "prepare": "node skills/agent-skills/scripts/check-agent-skills.mjs --json",
+    "check": "node skills/agent-skills/scripts/check-agent-skills.mjs --json",
+    "check:strict": "node skills/agent-skills/scripts/check-agent-skills.mjs --strict",
+    "test": "node skills/agent-skills/scripts/check-agent-skills.mjs --json"
   }
 }

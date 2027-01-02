@@ -4,7 +4,7 @@ description: "Production React Native engineering for Fabric and Hermes covering
 license: MIT
 metadata:
   category: "Cross-Platform Mobile"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # React Native
