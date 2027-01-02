@@ -1,8 +1,8 @@
-# Cursor Windsurf Rules — Agent & Contributor Guide
+# Expo Flutter Mobile Skills — Agent & Contributor Guide
 
 ## Overview
 
-This repository provides 12 domain-specific Agent Skills (`cursor`, `cursor-rules`, `cursor-rules-hub`, `windsurf`, `copilot`, `codex`, `agent-skills`, `image`, `ios`, `landing-page`, `game-dev`, `defi`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 8 domain-specific Agent Skills (`expo`, `react-native`, `flutter`, `ios`, `android`, `swift`, `figma`, `ui-ux-pro-max`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 12 domain-specific Agent Skills (`cursor`, `cursor-rule
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/cursor/scripts/check-cursor.mjs --json
+node .agents/skills/expo/scripts/check-expo.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/cursor/scripts/check-cursor.mjs --json
+node skills/expo/scripts/check-expo.mjs --json
 ```
