@@ -8,5 +8,8 @@
     "check": "node scripts/check-cursor.mjs --json",
     "check:strict": "node scripts/check-cursor.mjs --strict",
     "check:schema": "node scripts/check-cursor.mjs --schema"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
   }
 }
